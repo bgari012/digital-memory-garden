@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Digital Memory Garden</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5f3ed;
+  color: #343b39;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+header { padding: 38px 20px 12px; }
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #777d76;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+#art {
+  width: 100%;
+  max-width: 620px;
+  margin: 15px auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#story {
+  font-size: 19px;
+  line-height: 1.8;
+  min-height: 65px;
+  margin: 25px auto;
+  max-width: 570px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #a4aaa0;
+  border-radius: 30px;
+  padding: 12px 23px;
+  color: #424b45;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #dfe6dc;
+  border-color: #718574;
+}
+
+footer {
+  padding: 35px 15px;
+  color: #92958d;
+  font: 12px Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Digital Memory Garden</h1>
+  <p class="subtitle">
+    An interactive journey through memories, emotions, and imagination.
+  </p>
+</header>
+
+<main>
+  <div id="art"></div>
+  <div id="story">
+    Welcome to your memory garden. Every memory grows into something
+    different. Choose a feeling to begin your journey.
+  </div>
+  <div class="choices" id="choices">
+    <button onclick="chooseMemory('happy')">Happiness</button>
+    <button onclick="chooseMemory('nostalgic')">Nostalgia</button>
+    <button onclick="chooseMemory('hope')">Hope</button>
+  </div>
+  <button onclick="restart()">Return to the beginning</button>
+</main>
+
+<footer>
+  Created by Benjamin Garibay · Fabrication and Media Design Capstone
+</footer>
+
+<script>
+let mood = "beginning";
+let particles = [];
+
+function setup() {
+  let canvas = createCanvas(620, 330);
+  canvas.parent("art");
+  noStroke();
+
+  for (let i = 0; i < 65; i++) {
+    particles.push({
+      x: random(width),
+      y: random(height),
+      size: random(3, 9),
+      speed: random(0.2, 0.8)
+    });
+  }
+}
+
+function draw() {
+  let colors = {
+    beginning: ["#e8e5dc", "#d4ddd2"],
+    happy: ["#f5d99d", "#e9b9a0"],
+    nostalgic: ["#c3d0dc", "#b3bdc9"],
+    hope: ["#d4dfce", "#b9cbb9"]
+  };
+
+  let palette = colors[mood];
+  let c1 = color(palette[0]);
+  let c2 = color(palette[1]);
+
+  for (let y = 0; y < height; y++) {
+    let inter = map(y, 0, height, 0, 1);
+    stroke(lerpColor(c1, c2, inter));
+    line(0, y, width, y);
+  }
+
+  noStroke();
+
+  for (let p of particles) {
+    fill(255, 160);
+    circle(p.x, p.y, p.size);
+    p.y -= p.speed;
+
+    if (p.y < -10) {
+      p.y = height + 10;
+      p.x = random(width);
+    }
+  }
+
+  if (mood === "happy") {
+    drawFlowers("#d18b68", "#fff0c2");
+  } else if (mood === "nostalgic") {
+    drawMemoryShapes();
+  } else if (mood === "hope") {
+    drawFlowers("#77947c", "#edf0d9");
+  } else {
+    drawFlowers("#9ba99b", "#e8d8b9");
+  }
+}
+
+function drawFlowers(petalColor, centerColor) {
+  for (let i = 0; i < 9; i++) {
+    let x = 45 + i * 67;
+    let y = 215 + sin(frameCount * 0.025 + i) * 8;
+
+    fill(255, 110);
+    rect(x - 1, y, 2, 100);
+
+    fill(petalColor);
+    for (let j = 0; j < 6; j++) {
+      let angle = TWO_PI * j / 6;
+      ellipse(
+        x + cos(angle) * 13,
+        y + sin(angle) * 13,
+        15, 22
+      );
+    }
+
+    fill(centerColor);
+    circle(x, y, 11);
+  }
+}
+
+function drawMemoryShapes() {
+  for (let i = 0; i < 12; i++) {
+    let x = 35 + i * 49;
+    let y = 145 + sin(frameCount * 0.015 + i) * 35;
+
+    fill(255, 115);
+    circle(x, y, 28 + sin(frameCount * 0.02 + i) * 8);
+  }
+}
+
+function chooseMemory(choice) {
+  mood = choice;
+
+  const stories = {
+    happy: {
+      text: "Happiness reminds us of the small moments that make life beautiful. Like sunlight through a window, these memories stay with us even after the moment has passed.",
+      options: ["Remember a special day", "Discover another feeling"]
+    },
+    nostalgic: {
+      text: "Nostalgia takes us somewhere familiar. A place, a person, or a moment from the past can remind us how much we have changed and how much we still carry with us.",
+      options: ["Visit another memory", "Discover another feeling"]
+    },
+    hope: {
+      text: "Hope is the feeling that something beautiful is still ahead. Even when the future is uncertain, every new beginning gives us room to grow.",
+      options: ["Imagine the future", "Discover another feeling"]
+    }
+  };
+
+  document.getElementById("story").textContent = stories[choice].text;
+
+  document.getElementById("choices").innerHTML =
+    stories[choice].options.map((option, i) =>
+      `<button onclick="${i === 0 ? "continueStory()" : "restart()"}">${option}</button>`
+    ).join("");
+}
+
+function continueStory() {
+  document.getElementById("story").textContent =
+    "Every memory becomes part of who we are. The garden keeps growing as we continue to remember, imagine, and discover.";
+  document.getElementById("choices").innerHTML =
+    '<button onclick="restart()">Explore the garden again</button>';
+}
+
+function restart() {
+  mood = "beginning";
+  document.getElementById("story").textContent =
+    "Welcome to your memory garden. Every memory grows into something different. Choose a feeling to begin your journey.";
+  document.getElementById("choices").innerHTML =
+    '<button onclick="chooseMemory(\'happy\')">Happiness</button>' +
+    '<button onclick="chooseMemory(\'nostalgic\')">Nostalgia</button>' +
+    '<button onclick="chooseMemory(\'hope\')">Hope</button>';
+}
+</script>
+</body>
+</html>
