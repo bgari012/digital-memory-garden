@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Digital Memory Garden</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #172b24;
+      color: #f4f1df;
+      text-align: center;
+    }
+
+    header {
+      padding: 35px 20px;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #c5dfa5;
+    }
+
+    p {
+      line-height: 1.7;
+    }
+
+    #garden {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 25px;
+    }
+
+    .story {
+      padding: 30px;
+      background: #294438;
+    }
+
+    a {
+      color: #d7e9a8;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>The Digital Memory Garden</h1>
+    <p>A place where memories grow and stories come to life.</p>
+  </header>
+
+  <div id="garden"></div>
+
+  <section class="story">
+    <h2>Explore the Garden</h2>
+    <p>
+      Every flower represents a memory.
+      Every path leads to a different experience.
+      Explore the garden and discover its story.
+    </p>
+
+    <a href="memory-garden.html">Enter the Memory Story</a>
+  </section>
+
+  <script>
+    let flowers = [];
+
+    function setup() {
+      let canvas = createCanvas(700, 400);
+      canvas.parent("garden");
+
+      for (let i = 0; i < 35; i++) {
+        flowers.push({
+          x: random(30, 670),
+          y: random(160, 370),
+          size: random(15, 28),
+          color: random(["#f6b6c8", "#f7dc8b", "#b9d9a8", "#c8b5e8"])
+        });
+      }
+    }
+
+    function draw() {
+      background("#203b30");
+
+      noStroke();
+      fill("#426b4b");
+      rect(0, 320, 700, 80);
+
+      for (let flower of flowers) {
+        stroke("#9bbd83");
+        strokeWeight(3);
+        line(flower.x, flower.y, flower.x, flower.y + 30);
+
+        noStroke();
+        fill(flower.color);
+
+        for (let i = 0; i < 6; i++) {
+          let angle = TWO_PI * i / 6;
+          ellipse(
+            flower.x + cos(angle) * flower.size * 0.65,
+            flower.y + sin(angle) * flower.size * 0.65,
+            flower.size,
+            flower.size
+          );
+        }
+
+        fill("#f5df8c");
+        circle(flower.x, flower.y, flower.size * 0.7);
+      }
+
+      fill("#e3edc8");
+      textSize(16);
+      textAlign(CENTER);
+      text("A garden of memories", 350, 40);
+    }
+  </script>
+
+</body>
+</html>
