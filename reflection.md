@@ -1,29 +1,29 @@
-Final Project Reflection
+# Final Project Reflection
 
-Name: Benjamin Garibay
+**Name:** Benjamin Garibay
 
-Project title: The Digital Memory Garden: An Interactive Story Through Generative Art
+**Project title:** The Digital Memory Garden
 
-GitHub repo URL: https://github.com/bgari012/digital-memory-garden
+**GitHub repo URL:** https://github.com/bgari012/digital-memory-garden
 
-Skills combined: Twine (Week 5) + p5.js (Week 6)
+**Skills combined:** Twine + p5.js
 
-1. What I Made
+## 1. What I Made
 
-For my final project, I created The Digital Memory Garden, an interactive digital experience that explores the relationship between memories and emotions. Visitors can choose between three feelings: happiness, nostalgia, and hope. Each choice creates a different visual atmosphere and reveals a short story. Visitors experience the project by interacting with the webpage, exploring the animated garden, and following different story choices.
+For my final project, I created The Digital Memory Garden, an interactive digital experience that combines a generative garden with an interactive story. The garden uses p5.js to create flowers in different colors and random positions, while the story uses interactive choices that allow visitors to explore different themes, including happiness, nostalgia, and hope. Visitors can view the garden and enter the story through a link, allowing them to experience both visual art and storytelling in one project.
 
-2. Skill Integration
+## 2. Skill Integration
 
-I chose to combine Twine and p5.js because I wanted to bring together two different forms of digital creativity: storytelling and visual art. Twine allows me to create interactive narratives where visitors can make choices and explore different paths. p5.js allows me to generate animated visuals using colors, shapes, movement, and other visual elements. Combining these technologies makes the project more interesting because the artwork helps communicate the emotions behind each story instead of simply displaying text on a screen.
+The two main technologies I combined for this project were Twine from Week 5 and p5.js from Week 6. I chose these two skills because they allowed me to bring together two different forms of creativity that I enjoyed exploring during the course. Twine allowed me to create an interactive story where the visitor can make choices and explore different passages instead of simply reading something from beginning to end. On the other hand, p5.js allowed me to create a visual environment with randomly generated flowers, colors, and positions. Combining the two was interesting because I could create something that was both visual and interactive rather than focusing on only one type of media. It also challenged me to organize multiple files and make sure the different parts of the project worked together.
 
-3. Process
+## 3. Process
 
-I started by developing the concept of a digital garden where each section represents a different emotion. After choosing happiness, nostalgia, and hope, I began creating the webpage and designing the visual atmosphere for each feeling. I used HTML and CSS to organize the layout and p5.js to create the animated garden with moving particles, flowers, and changing colors. One thing that worked well was connecting the emotion buttons to different visual experiences and stories. One challenge was making the interactions feel connected and creating a clear experience for someone visiting the website for the first time. If I continued developing this project, I would add more detailed animations, additional story paths, sound, and more opportunities for visitors to personalize their experience.
+I began the project by deciding that I wanted to create something that combined interactive storytelling with generative art. I first worked on the p5.js portion, where I created a garden with flowers that appear in different positions and colors each time the page loads. I then developed the story portion using Twine concepts, creating different passages that represent happiness, nostalgia, and hope. One thing that worked well was being able to use random values in p5.js to make the garden look slightly different each time it loads. I also liked how the story choices allowed visitors to explore different themes instead of following only one path. However, one challenge was organizing the project files and connecting the different pages so visitors could move between the garden and the story. I also had to figure out how to publish the project using GitHub Pages so that other people could access it online. If I had more time, I would add more flowers, animations, additional story passages, and more ways for visitors to interact with the garden.
 
-4. Meaning
+## 4. Meaning
 
-This project is meaningful to me because memories are an important part of how people understand themselves and their experiences. I chose emotions such as happiness, nostalgia, and hope because they represent different ways we connect with our past, present, and future. The garden represents how memories continue to grow and become part of who we are. I want visitors to leave the experience thinking about their own memories and the emotions connected to them.
+The Digital Memory Garden represents how memories and experiences can grow and change over time. I chose a garden as the main theme because I think flowers are a good representation of growth, change, and different stages of life. Each section of the story represents a different feeling or experience that people can connect with in their own ways. I wanted to create something that was not just a website to look at, but an experience where visitors could make choices and explore different ideas. I hope people who experience the project take away the idea that memories, whether happy, nostalgic, or connected to future hopes, are all important parts of personal growth.
 
-5. AI Use
+## 5. AI Use
 
-I used ChatGPT as a supporting tool during the development and documentation of this project. It helped me organize my ideas, understand and write parts of the HTML and JavaScript, and structure my project documentation. I reviewed the code and adapted the content to match my creative concept and project goals.
+I used ChatGPT as a tool throughout the development of this project. I used it to brainstorm ideas, help write and understand HTML and p5.js code, troubleshoot problems, and organize my project documentation. I also reviewed the generated code, made changes, and tested the project to understand how the different parts worked together.
